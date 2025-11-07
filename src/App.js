@@ -92,19 +92,22 @@ function App() {
         <select 
           value={selectedVoice} 
           onChange={handleVoiceChange}
+          className="voice-select"
           style={{
             backgroundImage: `url(${dropdownIcon})`,
             backgroundRepeat: 'no-repeat',
-            backgroundSize: '15px',
-            backgroundPositionX: 'calc(100% - 20px)',
+            backgroundSize: '16px',
+            backgroundPositionX: 'calc(100% - 25px)',
             backgroundPositionY: '20px'
           }}
         >
           {voices.map((voice, index) => {
             const isHindi = voice.lang.toLowerCase().includes('hi') || voice.name.toLowerCase().includes('hindi');
+            // Shorten name for mobile display
+            const shortName = voice.name.length > 30 ? voice.name.substring(0, 27) + '...' : voice.name;
             const displayName = isHindi 
-              ? `${voice.name} (Hindi - ${voice.lang})` 
-              : `${voice.name} (${voice.lang})`;
+              ? `${shortName} (Hindi)` 
+              : `${shortName} (${voice.lang})`;
             
             return (
               <option key={index} value={index}>
