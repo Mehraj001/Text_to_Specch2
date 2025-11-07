@@ -21,6 +21,8 @@
   font-weight: 500;
   margin-top: -50px;
   margin-bottom: 50px;
+  text-align: center;
+  padding: 0 20px;
 }
 
 .hero h1 span {
@@ -80,13 +82,19 @@ select {
   flex: 1;
   color: #fff;
   background: #403d84;
-  height: 50px;
-  padding: 0 20px;
+  height: 55px;
+  padding: 0 25px;
+  padding-right: 55px;
   outline: 0;
   border: 0;
   border-radius: 35px;
   appearance: none;
   cursor: pointer;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 55px;
 }
 
 .love {
@@ -208,27 +216,104 @@ a:active {
 
 /* Responsive design */
 @media (max-width: 768px) {
+  .hero {
+    padding: 20px;
+    min-height: 100vh;
+  }
+
   .hero h1 {
-    font-size: 35px;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    padding: 0 10px;
   }
 
   textarea {
-    width: 90%;
-    max-width: 600px;
+    width: 100%;
+    max-width: 100%;
+    height: 200px;
+    font-size: 14px;
+    padding: 15px;
+    margin-bottom: 20px;
   }
 
   .row {
-    width: 90%;
-    max-width: 600px;
+    width: 100%;
+    max-width: 100%;
     flex-direction: column;
+    gap: 15px;
   }
 
   select {
     width: 100%;
+    font-size: 14px;
+    padding: 0 20px;
+    padding-right: 50px;
+    height: 50px;
+    line-height: 50px;
+  }
+
+  select.voice-select {
+    background-position-x: calc(100% - 20px) !important;
+    background-position-y: 17px !important;
+    background-size: 13px !important;
   }
 
   button {
     width: 100%;
     justify-content: center;
+    padding: 12px 30px;
+    font-size: 15px;
+  }
+
+  .voice-wave-container {
+    margin: 15px 0;
+  }
+
+  .voice-wave {
+    gap: 3px;
+    height: 40px;
+  }
+
+  .wave-bar {
+    width: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+
+  textarea {
+    height: 180px;
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  select {
+    font-size: 13px;
+    height: 48px;
+    padding: 0 15px;
+    padding-right: 45px;
+    line-height: 48px;
+  }
+
+  select.voice-select {
+    background-position-x: calc(100% - 15px) !important;
+    background-position-y: 16px !important;
+    background-size: 12px !important;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+
+  button img {
+    width: 14px;
+    margin-right: 8px;
   }
 }
